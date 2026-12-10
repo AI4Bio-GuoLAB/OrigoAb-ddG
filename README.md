@@ -8,7 +8,7 @@ The prediction target is ΔΔG = ΔG<sub>MT</sub> − ΔG<sub>WT</sub>, in kcal 
 
 ## Model
 
-DiffCL-AB uses frozen ESM2-650M residue embeddings [1] and one shared encoder for wild-type and mutant complexes. A compact interaction branch combines local convolution, learned latent tokens, and bidirectional cross-attention. A parallel Mamba branch [2] models sequence context. A residual gate integrates the two branches. Mutation-local features and explicit state comparisons—WT, MT, signed difference, absolute difference, and elementwise product—support ΔΔG regression.
+OrigoAb-ddG uses frozen ESM2-650M residue embeddings [1] and one shared encoder for wild-type and mutant complexes. A compact interaction branch combines local convolution, learned latent tokens, and bidirectional cross-attention. A parallel Mamba branch [2] models sequence context. A residual gate integrates the two branches. Mutation-local features and explicit state comparisons—WT, MT, signed difference, absolute difference, and elementwise product—support ΔΔG regression.
 
 Training combines standardized-target MSE, within-complex pairwise supervision, and two contrastive objectives. Same-complex, identical-input, and qualifying directly related sequence pairs are excluded from the contrastive negative pool. PDB identifiers and homology relationships are used for partitioning and loss construction; they are not regression features.
 
@@ -33,8 +33,8 @@ The original final model source and AB1101-MutD checkpoint are deposited. The or
 The recorded training environment used Linux, Python 3.10.20, PyTorch 2.7.1 with CUDA 11.8, and an NVIDIA RTX 4090 D with 24 GB memory. Formal Mamba training and checkpoint inference require a compatible NVIDIA GPU. CPU checks use a small local ESM model and a debug sequence mixer to exercise the software interfaces.
 
 ```bash
-git clone https://github.com/wwanana/DiffCL-AB.git
-cd DiffCL-AB
+git clone https://github.com/AI4Bio-GuoLAB/OrigoAb-ddG.git
+cd OrigoAb-ddG
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
