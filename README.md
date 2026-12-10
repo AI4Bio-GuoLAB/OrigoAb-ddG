@@ -2,7 +2,7 @@
 
 Sequence-only prediction of mutation-induced changes in antibody–antigen binding affinity.
 
-This repository accompanies **“DiffCL-AB: A Sequence-Only Difference-Aware Contrastive Learning Framework for Predicting Antibody–Antigen Binding Affinity Changes upon Mutation.”** It provides the model, curated inputs, evaluation partitions, training and inference commands, component ablations, and structural case-analysis code.
+This repository accompanies **“OrigoAb-ddG: A Sequence-Only Difference-Aware Contrastive Learning Framework for Predicting Antibody–Antigen Binding Affinity Changes upon Mutation.”** It provides the model, curated inputs, evaluation partitions, training and inference commands, component ablations, and structural case-analysis code.
 
 The prediction target is ΔΔG = ΔG<sub>MT</sub> − ΔG<sub>WT</sub>, in kcal mol⁻¹. Positive values indicate weaker binding after mutation; negative values indicate stronger binding. Coordinates are not model inputs.
 
