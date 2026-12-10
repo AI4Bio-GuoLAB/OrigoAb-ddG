@@ -1,4 +1,4 @@
-# DiffCL-AB
+# OrigoAb-ddG
 
 Sequence-only prediction of mutation-induced changes in antibody–antigen binding affinity.
 
